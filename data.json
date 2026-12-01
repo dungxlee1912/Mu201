@@ -299,6 +299,29 @@
      "terminal": "1"
     },
     "status": "landed"
+   },
+   "2026-12-01": {
+    "arr": {
+     "actual": "2026-12-01T06:06:00+00:00",
+     "airport": "Gatwick",
+     "delay": 0,
+     "estimated": "2026-12-01T06:13:00+00:00",
+     "gate": null,
+     "iata": "LGW",
+     "scheduled": "2026-12-01T06:30:00+00:00",
+     "terminal": "N"
+    },
+    "dep": {
+     "actual": "2026-12-01T02:07:00+00:00",
+     "airport": "Shanghai Pudong International",
+     "delay": 17,
+     "estimated": "2026-12-01T01:50:00+00:00",
+     "gate": "G119",
+     "iata": "PVG",
+     "scheduled": "2026-12-01T01:50:00+00:00",
+     "terminal": "1"
+    },
+    "status": "landed"
    }
   },
   "MU6014": {
@@ -605,28 +628,51 @@
     "arr": {
      "actual": null,
      "airport": "Shanghai Pudong International",
-     "delay": null,
-     "estimated": null,
+     "delay": 5,
+     "estimated": "2026-11-30T22:55:00+00:00",
      "gate": null,
      "iata": "PVG",
      "scheduled": "2026-11-30T22:50:00+00:00",
      "terminal": "1"
     },
     "dep": {
-     "actual": null,
+     "actual": "2026-11-30T19:11:00+00:00",
      "airport": "Noibai International",
-     "delay": 0,
+     "delay": 26,
      "estimated": "2026-11-30T18:45:00+00:00",
      "gate": "44",
      "iata": "HAN",
      "scheduled": "2026-11-30T18:45:00+00:00",
      "terminal": "2"
     },
+    "status": "active"
+   },
+   "2026-12-01": {
+    "arr": {
+     "actual": null,
+     "airport": "Shanghai Pudong International",
+     "delay": null,
+     "estimated": null,
+     "gate": null,
+     "iata": "PVG",
+     "scheduled": "2026-12-01T22:50:00+00:00",
+     "terminal": "1"
+    },
+    "dep": {
+     "actual": null,
+     "airport": "Noibai International",
+     "delay": 0,
+     "estimated": "2026-12-01T18:45:00+00:00",
+     "gate": "44",
+     "iata": "HAN",
+     "scheduled": "2026-12-01T18:45:00+00:00",
+     "terminal": "2"
+    },
     "status": "scheduled"
    }
   }
  },
- "updated": "2026-11-30T09:01:37Z",
+ "updated": "2026-12-01T10:04:51Z",
  "use": {
   "MU201": "flight_iata",
   "MU6014": "flight_iata"
