@@ -129,8 +129,8 @@ html{overscroll-behavior-y:contain}
 /* Tổng kết */
 .say{font-size:15px;line-height:1.55;margin:0 0 14px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.kpi{background:var(--sf2);border-radius:12px;padding:10px 12px;min-width:0}
-.kpi small{display:block;font-size:12px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi{background:var(--sf2);border-radius:12px;padding:10px 12px;min-width:0;display:flex;flex-direction:column}
+.kpi small{display:block;font-size:12px;line-height:1.3;color:var(--tx3);margin-bottom:auto}
 .kpi b{display:block;font-family:var(--mono);font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1.2}
 .kpi b small{display:inline;font-size:13px;color:var(--tx3);margin-left:2px;letter-spacing:0}
 .kpi span{display:block;font-size:12px;color:var(--tx2)}
@@ -197,6 +197,7 @@ html{overscroll-behavior-y:contain}
 .emb .foot .ext{display:none}
 .foot a{color:var(--tx2)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -410,7 +411,7 @@ function chart(pts,opt){
   else if(p.v==null){fill="var(--gray)";y0=Y(0)-3;y1=Y(0)}
   else{fill=p.t==="late"||p.t==="tight"?"var(--warn)":"var(--ok)";y0=Math.min(Y(p.v),Y(0));y1=Math.max(Y(p.v),Y(0));if(y1-y0<2){y0=Y(0)-2;y1=Y(0)}}
   s+='<g class="bx" data-i="'+i+'"><rect x="'+(pl+i*cw)+'" y="'+pt+'" width="'+cw+'" height="'+ph+'" fill="transparent"/><rect class="b" x="'+x.toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(y1-y0).toFixed(1)+'" rx="'+Math.min(3,bw/3).toFixed(1)+'" fill="'+fill+'"/><title>'+esc(p.tip)+'</title></g>';
-  if((n-1-i)%lblEvery===0)s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+p.lab+'</text>'});
+  if((n-1-i)%lblEvery===0){var lx=x+bw/2,an="middle";if(lx+16>W-pr){lx=W-pr;an="end"}else if(lx-16<pl){lx=pl;an="start"}s+='<text x="'+lx.toFixed(1)+'" y="'+(H-6)+'" text-anchor="'+an+'">'+p.lab+'</text>'}});
  el.innerHTML=s+'</svg>';cap.textContent=opt.cap||"";
  el.onclick=function(ev){var g=ev.target.closest&&ev.target.closest(".bx");if(!g)return;[].forEach.call(el.querySelectorAll(".bx.sel"),function(z){z.classList.remove("sel")});g.classList.add("sel");cap.textContent=pts[+g.dataset.i].tip}}
 function renderChart(days){
