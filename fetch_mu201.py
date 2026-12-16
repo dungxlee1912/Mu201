@@ -3,6 +3,7 @@
 cộng dồn vào data.json. Giữ toàn bộ lịch sử, không xoá ngày cũ.
 
 Nguyên tắc:
+- Biến môi trường ONLY (ví dụ "MU6014") chỉ lấy chuyến đó; để trống thì lấy cả hai.
 - Mỗi lần chạy gọi API tối đa 1 lần cho mỗi chuyến (cách tra dự phòng chỉ dùng khi cách chính không có dữ liệu).
 - Đếm số lần gọi trong tháng (db["quota"]) và dừng trước khi chạm hạn mức gói miễn phí (100/tháng).
 - Gộp bản ghi mới vào bản ghi cũ: ô nào lần này API trả null thì giữ giá trị cũ, trạng thái không lùi
@@ -117,9 +118,12 @@ def main():
 
     if not key:
         run["errors"].append("Thiếu secret AVIATIONSTACK_KEY")
+    only = [x.strip() for x in os.environ.get("ONLY", "").split(",") if x.strip()]
     for name, methods in FLIGHTS.items():
         if not key:
             break
+        if only and name not in only:
+            continue
         order = sorted(methods, key=lambda m: m[0] != use.get(name))
         got = None
         for i, (param, code) in enumerate(order):

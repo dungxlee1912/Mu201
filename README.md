@@ -3,8 +3,8 @@
 Trang tĩnh trên GitHub Pages, dữ liệu lấy từ Aviationstack (gói miễn phí 100 lần gọi/tháng) và cộng dồn vào `data.json`. Lịch sử giữ toàn bộ, không xoá ngày cũ.
 
 ## Cách chạy
-- `.github/workflows/update.yml` chạy mỗi ngày lúc 07:30 UTC (14:30 giờ Việt Nam): MU201 đã hạ cánh London, MU6014 hôm trước đã tới Thượng Hải. Có thể bấm Run workflow để chạy tay.
-- Mỗi lần chạy gọi 2 lần (mỗi chuyến 1 lần), khoảng 62 lần/tháng.
+- `.github/workflows/update.yml` chạy 2 lần mỗi ngày, mỗi lần một chuyến: 15:30 UTC (22:30 giờ VN) lấy MU6014 sau khi hạ cánh Phố Đông, 07:30 UTC (14:30 giờ VN) lấy MU201 sau khi hạ cánh London. GitHub thường chạy trễ 1-2 tiếng. Bấm Run workflow để chạy tay (lấy cả hai chuyến).
+- Tổng 2 lần gọi mỗi ngày, khoảng 62 lần/tháng.
 - `fetch_mu201.py` đếm số lần gọi trong tháng (`quota` trong data.json): quá 60 thì thôi thử cách tra dự phòng (mã ICAO CES6014, CES201), tới 95 thì ngừng gọi đến tháng sau.
 - Gộp dữ liệu mới vào cũ: ô API trả trống thì giữ giá trị cũ, trạng thái không lùi (đã hạ cánh thì không quay về theo lịch).
 - Kết quả lần chạy ghi vào `run` trong data.json; có lỗi thì trang hiện dòng báo và workflow báo lỗi (GitHub gửi thư).

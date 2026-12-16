@@ -1,8 +1,12 @@
 name: Cập nhật MU201
 on:
   schedule:
-    # 07:30 UTC = 14:30 giờ Việt Nam. Lúc này MU201 đã hạ cánh London (06:30 UTC)
-    # và MU6014 của hôm trước đã đến Thượng Hải, nên một lần/ngày là đủ (2 lượt gọi API).
+    # Hai lần mỗi ngày, mỗi lần chỉ lấy một chuyến (tổng 2 lượt gọi API/ngày, khoảng 62/tháng).
+    # GitHub thường chạy trễ 1-2 tiếng so với giờ hẹn.
+    # 15:30 UTC = 22:30 giờ VN: MU6014 đã hạ cánh Phố Đông (22:50 giờ Thượng Hải = 14:50 UTC),
+    #   MU201 chưa cất cánh (01:50 giờ Thượng Hải = 17:50 UTC), nên biết sớm thời gian chờ nối chuyến.
+    - cron: "30 15 * * *"
+    # 07:30 UTC = 14:30 giờ VN: MU201 đã hạ cánh Gatwick (06:30 giờ London, mùa hè 05:30 UTC).
     - cron: "30 7 * * *"
   workflow_dispatch:
 permissions:
@@ -21,6 +25,8 @@ jobs:
         run: python3 fetch_mu201.py
         env:
           AVIATIONSTACK_KEY: ${{ secrets.AVIATIONSTACK_KEY }}
+          # chạy tay (Run workflow) thì lấy cả hai chuyến
+          ONLY: ${{ github.event.schedule == '30 15 * * *' && 'MU6014' || github.event.schedule == '30 7 * * *' && 'MU201' || '' }}
       - name: Lưu data.json
         run: |
           git config user.name "bot"
