@@ -624,10 +624,10 @@
    },
    "2026-12-16": {
     "arr": {
-     "actual": null,
+     "actual": "2026-12-16T06:21:00+00:00",
      "airport": "Gatwick",
      "delay": 0,
-     "estimated": "2026-12-16T06:19:00+00:00",
+     "estimated": "2026-12-16T06:27:00+00:00",
      "gate": null,
      "iata": "LGW",
      "scheduled": "2026-12-16T06:30:00+00:00",
@@ -643,7 +643,7 @@
      "scheduled": "2026-12-16T01:50:00+00:00",
      "terminal": "1"
     },
-    "status": "active"
+    "status": "landed"
    }
   },
   "MU6014": {
@@ -1317,18 +1317,17 @@
   }
  },
  "quota": {
-  "calls": 2,
+  "calls": 3,
   "month": "2026-12"
  },
  "run": {
-  "at": "2026-12-16T02:18:14Z",
+  "at": "2026-12-16T08:18:42Z",
   "errors": [],
   "ok": [
-   "MU6014",
    "MU201"
   ]
  },
- "updated": "2026-12-16T02:18:14Z",
+ "updated": "2026-12-16T08:18:42Z",
  "use": {
   "MU201": "flight_iata",
   "MU6014": "flight_iata"
