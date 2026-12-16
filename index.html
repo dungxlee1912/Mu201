@@ -63,6 +63,13 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .ib:hover{background:var(--sf2);color:var(--tx)}
 .ib.spin svg{animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+/* 16/12: kéo xuống để tải lại (điện thoại, kể cả trong popup) */
+html{overscroll-behavior-y:contain}
+.ptr{position:fixed;left:50%;top:0;z-index:50;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--sf);border:1px solid var(--ln2);color:var(--tx2);font-size:13px;font-weight:600;transform:translate(-50%,-56px);opacity:0;pointer-events:none;white-space:nowrap}
+.ptr svg{width:18px;height:18px;transition:transform .15s}
+.ptr.go svg{transform:rotate(180deg)}
+.ptr.busy svg{animation:sp 1s linear infinite}
+.ptr.back{transition:transform .25s,opacity .25s}
 
 .alert{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--warn);background:var(--warn-bg);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px}
 .alert.bad{border-color:var(--bad);background:var(--bad-bg)}
@@ -483,15 +490,30 @@ function segs(id,key,fn){[].forEach.call($(id).querySelectorAll("button"),functi
 segs("rng","r",function(v){RANGE=+v;PAGE=0;render()});
 segs("chs","c",function(v){CH=v;renderChart(dayList())});
 
-function load(){var b=$("btnRe");b.classList.add("spin");
+function load(cb){var b=$("btnRe");b.classList.add("spin");
  var wp=fetch("https://api.open-meteo.com/v1/forecast?latitude=51.1481,53.4808&longitude=-0.1903,-2.2426&hourly=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FLondon&forecast_days=4")
   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(w){WX=Array.isArray(w)?[wxIdx(w[0]),wxIdx(w[1])]:[wxIdx(w),null]}).catch(function(){WX=null});
  var dp=fetch("data.json?"+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(db){
    var F=db.flights||{},ks=Object.keys(F);if(ks.length&&/^\d{4}-/.test(ks[0]))F={MU201:F};
    DB=db;A=F.MU6014||{};B=F.MU201||{}}).catch(function(){});
  dp.then(render);
- Promise.all([wp,dp]).then(function(){render();b.classList.remove("spin")})}
-$("btnRe").onclick=load;
+ Promise.all([wp,dp]).then(function(){render();b.classList.remove("spin");if(typeof cb==="function")cb()})}
+$("btnRe").onclick=function(){load()};
+/* kéo xuống ở đầu trang để tải lại dữ liệu */
+(function(){var ind=document.createElement("div"),y0=null,d=0,busy=false,TH=64;ind.className="ptr";ind.setAttribute("aria-hidden","true");
+ ind.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span></span>';document.body.appendChild(ind);
+ var sp=ind.querySelector("span"),ic=ind.querySelector("svg");
+ function atTop(){return (window.pageYOffset||document.documentElement.scrollTop||0)<=0}
+ function show(px,txt){ind.style.transform="translate(-50%,"+(px-56)+"px)";ind.style.opacity=Math.min(1,px/36);sp.textContent=txt}
+ function hide(){ind.classList.add("back");ind.classList.remove("go","busy");ind.style.transform="translate(-50%,-56px)";ind.style.opacity=0;
+  setTimeout(function(){ind.classList.remove("back");ic.innerHTML='<path d="M12 5v14M6 13l6 6 6-6"/>'},260)}
+ window.addEventListener("touchstart",function(e){if(busy||e.touches.length!==1||!atTop()){y0=null;return}y0=e.touches[0].clientY;d=0;ind.classList.remove("back")},{passive:true});
+ window.addEventListener("touchmove",function(e){if(y0==null)return;var dy=e.touches[0].clientY-y0;if(dy<=0||!atTop()){d=0;show(0,"");return}
+  d=Math.min(dy*0.5,96);ind.classList.toggle("go",d>=TH);show(Math.min(d,TH+8),d>=TH?"Thả ra để tải lại":"Kéo xuống để tải lại")},{passive:true});
+ window.addEventListener("touchend",function(){if(y0==null)return;y0=null;if(d<TH){hide();return}
+  busy=true;ind.classList.remove("go");ind.classList.add("busy");ic.innerHTML='<path d="M20 11.5A8 8 0 1 0 17.7 17"/><path d="M20 4.5v7h-7"/>';show(TH,"Đang tải lại…");
+  load(function(){busy=false;ind.classList.remove("busy");ic.innerHTML='<path d="m5 12.5 4.5 4.5L19 7.5"/>';show(TH,"Đã cập nhật");setTimeout(hide,900)})},{passive:true});
+ window.addEventListener("touchcancel",function(){if(y0!=null){y0=null;if(!busy)hide()}},{passive:true})})();
 var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(DB)render()},150)});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&DB&&DB.updated&&Date.now()-new Date(DB.updated)>6*3600e3)load()});
 load();
