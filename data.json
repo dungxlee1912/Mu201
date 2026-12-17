@@ -1359,21 +1359,44 @@
      "terminal": "2"
     },
     "status": "landed"
+   },
+   "2026-12-17": {
+    "arr": {
+     "actual": "2026-12-17T23:15:00+00:00",
+     "airport": "Shanghai Pudong International",
+     "delay": 25,
+     "estimated": "2026-12-17T23:16:00+00:00",
+     "gate": null,
+     "iata": "PVG",
+     "scheduled": "2026-12-17T22:50:00+00:00",
+     "terminal": "1"
+    },
+    "dep": {
+     "actual": "2026-12-17T19:39:00+00:00",
+     "airport": "Noibai International",
+     "delay": 54,
+     "estimated": "2026-12-17T18:45:00+00:00",
+     "gate": "47",
+     "iata": "HAN",
+     "scheduled": "2026-12-17T18:45:00+00:00",
+     "terminal": "2"
+    },
+    "status": "landed"
    }
   }
  },
  "quota": {
-  "calls": 5,
+  "calls": 6,
   "month": "2026-12"
  },
  "run": {
-  "at": "2026-12-17T08:17:13Z",
+  "at": "2026-12-17T16:03:12Z",
   "errors": [],
   "ok": [
-   "MU201"
+   "MU6014"
   ]
  },
- "updated": "2026-12-17T08:17:13Z",
+ "updated": "2026-12-17T16:03:12Z",
  "use": {
   "MU201": "flight_iata",
   "MU6014": "flight_iata"
