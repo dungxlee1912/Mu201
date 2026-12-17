@@ -644,6 +644,29 @@
      "terminal": "1"
     },
     "status": "landed"
+   },
+   "2026-12-17": {
+    "arr": {
+     "actual": "2026-12-17T06:28:00+00:00",
+     "airport": "Gatwick",
+     "delay": 0,
+     "estimated": "2026-12-17T06:35:00+00:00",
+     "gate": null,
+     "iata": "LGW",
+     "scheduled": "2026-12-17T06:30:00+00:00",
+     "terminal": "N"
+    },
+    "dep": {
+     "actual": "2026-12-17T02:12:00+00:00",
+     "airport": "Shanghai Pudong International",
+     "delay": 22,
+     "estimated": "2026-12-17T01:50:00+00:00",
+     "gate": "G121",
+     "iata": "PVG",
+     "scheduled": "2026-12-17T01:50:00+00:00",
+     "terminal": "S1"
+    },
+    "status": "landed"
    }
   },
   "MU6014": {
@@ -1340,17 +1363,17 @@
   }
  },
  "quota": {
-  "calls": 4,
+  "calls": 5,
   "month": "2026-12"
  },
  "run": {
-  "at": "2026-12-16T16:04:38Z",
+  "at": "2026-12-17T08:17:13Z",
   "errors": [],
   "ok": [
-   "MU6014"
+   "MU201"
   ]
  },
- "updated": "2026-12-16T16:04:38Z",
+ "updated": "2026-12-17T08:17:13Z",
  "use": {
   "MU201": "flight_iata",
   "MU6014": "flight_iata"
