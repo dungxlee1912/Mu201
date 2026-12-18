@@ -1409,15 +1409,15 @@
   }
  },
  "quota": {
-  "calls": 7,
+  "calls": 8,
   "month": "2026-12"
  },
  "run": {
-  "at": "2026-12-18T08:19:53Z",
-  "errors": [],
-  "ok": [
-   "MU201"
-  ]
+  "at": "2026-12-18T15:59:48Z",
+  "errors": [
+   "MU6014: API báo lỗi internal_error An error has occurred. [Technical Support: support@apilayer.com]"
+  ],
+  "ok": []
  },
  "updated": "2026-12-18T08:19:53Z",
  "use": {
