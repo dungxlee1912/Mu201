@@ -690,6 +690,29 @@
      "terminal": "1"
     },
     "status": "diverted"
+   },
+   "2026-12-19": {
+    "arr": {
+     "actual": null,
+     "airport": "Gatwick",
+     "delay": 0,
+     "estimated": "2026-12-19T06:16:00+00:00",
+     "gate": null,
+     "iata": "LGW",
+     "scheduled": "2026-12-19T06:30:00+00:00",
+     "terminal": "N"
+    },
+    "dep": {
+     "actual": "2026-12-19T02:10:00+00:00",
+     "airport": "Shanghai Pudong International",
+     "delay": 20,
+     "estimated": "2026-12-19T01:50:00+00:00",
+     "gate": "G137",
+     "iata": "PVG",
+     "scheduled": "2026-12-19T01:50:00+00:00",
+     "terminal": "1"
+    },
+    "status": "active"
    }
   },
   "MU6014": {
@@ -1405,21 +1428,45 @@
      "terminal": "2"
     },
     "status": "landed"
+   },
+   "2026-12-18": {
+    "arr": {
+     "actual": "2026-12-18T23:01:00+00:00",
+     "airport": "Shanghai Pudong International",
+     "delay": 11,
+     "estimated": "2026-12-18T23:02:00+00:00",
+     "gate": null,
+     "iata": "PVG",
+     "scheduled": "2026-12-18T22:50:00+00:00",
+     "terminal": "1"
+    },
+    "dep": {
+     "actual": "2026-12-18T19:31:00+00:00",
+     "airport": "Noibai International",
+     "delay": 46,
+     "estimated": "2026-12-18T18:45:00+00:00",
+     "gate": "44",
+     "iata": "HAN",
+     "scheduled": "2026-12-18T18:45:00+00:00",
+     "terminal": "2"
+    },
+    "status": "landed"
    }
   }
  },
  "quota": {
-  "calls": 8,
+  "calls": 10,
   "month": "2026-12"
  },
  "run": {
-  "at": "2026-12-18T15:59:48Z",
-  "errors": [
-   "MU6014: API báo lỗi internal_error An error has occurred. [Technical Support: support@apilayer.com]"
-  ],
-  "ok": []
+  "at": "2026-12-19T03:55:05Z",
+  "errors": [],
+  "ok": [
+   "MU6014",
+   "MU201"
+  ]
  },
- "updated": "2026-12-18T08:19:53Z",
+ "updated": "2026-12-19T03:55:05Z",
  "use": {
   "MU201": "flight_iata",
   "MU6014": "flight_iata"
